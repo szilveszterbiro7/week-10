@@ -2,6 +2,14 @@
 
 [ext_resource type="Script" uid="uid://dfitg6ke3rgdq" path="res://Scenes/player.gd" id="1_bo1nx"]
 [ext_resource type="Texture2D" uid="uid://j8k0x6poc1p4" path="res://Assets/present1.png" id="2_8gbba"]
+[ext_resource type="Texture2D" uid="uid://dp2jqdhh3ph33" path="res://Assets/santa.png" id="2_bo1nx"]
+[ext_resource type="Script" uid="uid://kval4vboejb1" path="res://Scenes/houses.gd" id="3_6bp64"]
+[ext_resource type="Texture2D" uid="uid://cxprpfkbeb3f1" path="res://Assets/house.png" id="3_8gbba"]
+[ext_resource type="Texture2D" uid="uid://biyv6akob1t4l" path="res://Assets/present2.png" id="5_344ge"]
+[ext_resource type="Texture2D" uid="uid://brsvp1v7mpp8m" path="res://Assets/present3.png" id="6_ynf5e"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_ce5me"]
+size = Vector2(38, 34)
 
 [node name="Main" type="Node2D" unique_id=1317811241]
 
@@ -24,8 +32,36 @@ offset_bottom = 109.0
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Player" unique_id=1730196066]
 
 [node name="Present1" type="Sprite2D" parent="Player" unique_id=300732302]
-position = Vector2(58.999996, 95.00001)
-scale = Vector2(0.15798612, 0.17274305)
-texture = ExtResource("2_8gbba")
+position = Vector2(122.9375, 102)
+scale = Vector2(0.37521702, 0.32725698)
+texture = ExtResource("2_bo1nx")
 
 [node name="UI" type="CanvasLayer" parent="." unique_id=1170339414]
+
+[node name="Houses" type="Node2D" parent="." unique_id=1479019665]
+position = Vector2(54, 501)
+script = ExtResource("3_6bp64")
+red_present = ExtResource("2_8gbba")
+blue_present = ExtResource("5_344ge")
+green_present = ExtResource("6_ynf5e")
+
+[node name="TextureRect" type="TextureRect" parent="Houses" unique_id=1814556666]
+offset_left = 18.0
+offset_top = 17.0
+offset_right = 149.0
+offset_bottom = 147.0
+texture = ExtResource("3_8gbba")
+expand_mode = 1
+
+[node name="Chimney" type="Area2D" parent="Houses" unique_id=1478104191]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Houses/Chimney" unique_id=359018836]
+position = Vector2(134, 22)
+shape = SubResource("RectangleShape2D_ce5me")
+
+[node name="Icon" type="TextureRect" parent="Houses/Chimney" unique_id=1405940852]
+offset_left = 115.0
+offset_top = -24.0
+offset_right = 155.0
+offset_bottom = 17.0
+expand_mode = 1
