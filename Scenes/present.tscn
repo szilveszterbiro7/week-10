@@ -1,0 +1,24 @@
+[gd_scene format=3 uid="uid://bmuda6pxb4xd"]
+
+[ext_resource type="Script" uid="uid://yki2aqvhn1xl" path="res://present.gd" id="1_3h41o"]
+[ext_resource type="Texture2D" uid="uid://j8k0x6poc1p4" path="res://Assets/present1.png" id="2_xfrf2"]
+[ext_resource type="Texture2D" uid="uid://biyv6akob1t4l" path="res://Assets/present2.png" id="3_dap5r"]
+[ext_resource type="Texture2D" uid="uid://brsvp1v7mpp8m" path="res://Assets/present3.png" id="4_n8jq1"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_ce5me"]
+size = Vector2(41.5, 35.5)
+
+[node name="Present" type="Area2D" unique_id=958998176]
+script = ExtResource("1_3h41o")
+red_present = ExtResource("2_xfrf2")
+blue_present = ExtResource("3_dap5r")
+green_present = ExtResource("4_n8jq1")
+
+[node name="TextureRect" type="TextureRect" parent="." unique_id=1440846360]
+offset_right = 46.0
+offset_bottom = 46.0
+expand_mode = 1
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1249084012]
+position = Vector2(20.25, 19.25)
+shape = SubResource("RectangleShape2D_ce5me")

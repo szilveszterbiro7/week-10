@@ -1,0 +1,37 @@
+[gd_scene format=3 uid="uid://nc6byfg287c6"]
+
+[ext_resource type="Script" uid="uid://kval4vboejb1" path="res://Scenes/houses.gd" id="1_r7qak"]
+[ext_resource type="Texture2D" uid="uid://j8k0x6poc1p4" path="res://Assets/present1.png" id="2_h3fd1"]
+[ext_resource type="Texture2D" uid="uid://biyv6akob1t4l" path="res://Assets/present2.png" id="3_343aa"]
+[ext_resource type="Texture2D" uid="uid://brsvp1v7mpp8m" path="res://Assets/present3.png" id="4_4jhyc"]
+[ext_resource type="Texture2D" uid="uid://cxprpfkbeb3f1" path="res://Assets/house.png" id="5_qnbxv"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_ce5me"]
+size = Vector2(38, 39)
+
+[node name="Houses" type="Node2D" unique_id=1026323489]
+script = ExtResource("1_r7qak")
+red_present = ExtResource("2_h3fd1")
+blue_present = ExtResource("3_343aa")
+green_present = ExtResource("4_4jhyc")
+
+[node name="TextureRect" type="TextureRect" parent="." unique_id=804678267]
+offset_left = 18.0
+offset_top = 17.0
+offset_right = 149.0
+offset_bottom = 147.0
+texture = ExtResource("5_qnbxv")
+expand_mode = 1
+
+[node name="Chimney" type="Area2D" parent="." unique_id=52947294]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Chimney" unique_id=1910106351]
+position = Vector2(134, 19.5)
+shape = SubResource("RectangleShape2D_ce5me")
+
+[node name="Icon" type="TextureRect" parent="Chimney" unique_id=1261133619]
+offset_left = 115.0
+offset_top = -24.0
+offset_right = 155.0
+offset_bottom = 17.0
+expand_mode = 1
