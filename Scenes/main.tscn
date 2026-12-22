@@ -1,0 +1,31 @@
+[gd_scene format=3 uid="uid://d3s4eu82u18ch"]
+
+[ext_resource type="Script" uid="uid://dfitg6ke3rgdq" path="res://Scenes/player.gd" id="1_bo1nx"]
+[ext_resource type="Texture2D" uid="uid://j8k0x6poc1p4" path="res://Assets/present1.png" id="2_8gbba"]
+
+[node name="Main" type="Node2D" unique_id=1317811241]
+
+[node name="ColorRect" type="ColorRect" parent="." unique_id=1892370266]
+offset_right = 1157.0
+offset_bottom = 651.0
+color = Color(0.07035864, 4.813075e-08, 0.4301323, 0.87058824)
+
+[node name="House" type="Node2D" parent="." unique_id=610380553]
+
+[node name="Present" type="Node2D" parent="." unique_id=1535581024]
+
+[node name="Player" type="Area2D" parent="." unique_id=1574870577]
+script = ExtResource("1_bo1nx")
+
+[node name="TextureRect" type="TextureRect" parent="Player" unique_id=1936947640]
+offset_right = 164.0
+offset_bottom = 109.0
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Player" unique_id=1730196066]
+
+[node name="Present1" type="Sprite2D" parent="Player" unique_id=300732302]
+position = Vector2(58.999996, 95.00001)
+scale = Vector2(0.15798612, 0.17274305)
+texture = ExtResource("2_8gbba")
+
+[node name="UI" type="CanvasLayer" parent="." unique_id=1170339414]
