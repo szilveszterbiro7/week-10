@@ -5,9 +5,11 @@ const HOUSE=preload("res://Scenes/houses.tscn")
 const GIFT=preload("res://Scenes/present.tscn")
 const OBSTACLE_1=preload("res://Scenes/obstacle_1.tscn")
 
-@export var world_speed=200
-@export var obstacle_interval=3
+@export var world_speed=200.0
+@export var obstacle_interval=3.0
 @export var invincibility_time=1.5
+@export var max_speed=450.0
+@export var min_obstacle_interval=1.0
 
 var next_x=500
 var cooldown=0
@@ -15,6 +17,9 @@ var health=5
 var game_over=false
 var obstacle_timer=2
 var invincible=false
+var distance=0.0
+var starting_speed=200.0
+var starting_interval=3.0
 
 func _ready():
 	$UI/HealthLabel.text="HP "+str(health)
@@ -24,6 +29,7 @@ func _physics_process(delta):
 		if Input.is_action_just_pressed("restart"):
 			get_tree().reload_current_scene()
 		return
+	update_difficulty(delta)
 	var movement=world_speed*delta
 	move_obstacles(delta)
 	next_x-=movement
@@ -59,6 +65,7 @@ func lose_hp():
 	$UI/HealthLabel.text="HP "+str(health)
 	if health<=0:
 		game_over=true
+		$UI/GameOver.text="GAME OVER\n"+str(int(distance))+" km\nR to restart"
 		$UI/GameOver.show()
 		$Player.set_process(false)
 		$House.process_mode=Node.PROCESS_MODE_DISABLED
@@ -93,3 +100,10 @@ func _on_player_area_entered(area):
 		tween.tween_property($Player,"modulate:a",1.0,invincibility_time/10)
 		await tween.finished
 		invincible=false
+func update_difficulty(delta):
+	distance+=world_speed*delta/10.0
+	$UI/DistanceLabel.text=str(int(distance))+" km"
+	var difficulty=clampf(distance/2000.0,0,1)
+	world_speed=lerpf(starting_speed,max_speed,difficulty)
+	obstacle_interval=lerpf(starting_interval,min_obstacle_interval,difficulty)
+	
