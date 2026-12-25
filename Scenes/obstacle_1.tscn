@@ -1,0 +1,22 @@
+[gd_scene format=3 uid="uid://en6f0amtw7oi"]
+
+[ext_resource type="Script" uid="uid://mtobefckcdbv" path="res://Scenes/obstacle_1.gd" id="1_be4t0"]
+[ext_resource type="Texture2D" uid="uid://bdrpq27rr6v1x" path="res://Assets/snowball.png" id="2_2fo0r"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_ce5me"]
+radius = 23.0
+
+[node name="Obstacle1" type="Area2D" unique_id=691101878]
+script = ExtResource("1_be4t0")
+
+[node name="TextureRect" type="TextureRect" parent="." unique_id=1189533932]
+offset_left = -25.0
+offset_top = -25.0
+offset_right = 25.0
+offset_bottom = 25.0
+texture = ExtResource("2_2fo0r")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=828430038]
+shape = SubResource("CircleShape2D_ce5me")

@@ -3,22 +3,29 @@ extends Node2D
 
 const HOUSE=preload("res://Scenes/houses.tscn")
 const GIFT=preload("res://Scenes/present.tscn")
+const OBSTACLE_1=preload("res://Scenes/obstacle_1.tscn")
 
 @export var world_speed=200
+@export var obstacle_interval=3
+@export var invincibility_time=1.5
 
 var next_x=500
 var cooldown=0
 var health=5
 var game_over=false
+var obstacle_timer=2
+var invincible=false
 
 func _ready():
 	$UI/HealthLabel.text="HP "+str(health)
+	$Player.area_entered.connect(_on_player_area_entered)
 func _physics_process(delta):
 	if game_over:
 		if Input.is_action_just_pressed("restart"):
 			get_tree().reload_current_scene()
 		return
 	var movement=world_speed*delta
+	move_obstacles(delta)
 	next_x-=movement
 	for house in $House.get_children():
 		house.position.x-=movement
@@ -56,3 +63,33 @@ func lose_hp():
 		$Player.set_process(false)
 		$House.process_mode=Node.PROCESS_MODE_DISABLED
 		$Present.process_mode=Node.PROCESS_MODE_DISABLED
+		$Obstacles.process_mode=Node.PROCESS_MODE_DISABLED
+func spawn_obstacle():
+	var obstacle=OBSTACLE_1.instantiate()
+	var height=randi_range(60,370)
+	obstacle.position=Vector2(get_viewport_rect().size.x+60,height)
+	$Obstacles.add_child(obstacle)
+func move_obstacles(delta):
+	obstacle_timer-=delta
+	if obstacle_timer<=0:
+		spawn_obstacle()
+		obstacle_timer=obstacle_interval
+	for obstacle in $Obstacles.get_children():
+		obstacle.position.x-=world_speed*delta
+		if obstacle.position.x<-60:
+			obstacle.queue_free()
+func _on_player_area_entered(area):
+	if game_over or invincible:
+		return
+	if area.is_in_group("obstacle"):
+		area.queue_free()
+		invincible=true
+		lose_hp()
+		if game_over:
+			return
+		var tween=create_tween()
+		tween.set_loops(5)
+		tween.tween_property($Player,"modulate:a",0.3,invincibility_time/10)
+		tween.tween_property($Player,"modulate:a",1.0,invincibility_time/10)
+		await tween.finished
+		invincible=false
