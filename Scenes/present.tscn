@@ -20,5 +20,5 @@ offset_bottom = 46.0
 expand_mode = 1
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1249084012]
-position = Vector2(20.25, 19.25)
+position = Vector2(-13.75, 19.25)
 shape = SubResource("RectangleShape2D_ce5me")

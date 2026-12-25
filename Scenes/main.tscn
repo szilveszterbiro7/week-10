@@ -5,7 +5,7 @@
 [ext_resource type="Texture2D" uid="uid://dp2jqdhh3ph33" path="res://Assets/santa.png" id="2_bo1nx"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_nya3c"]
-size = Vector2(201, 80)
+size = Vector2(100.5, 47)
 
 [node name="Main" type="Node2D" unique_id=1317811241]
 script = ExtResource("1_8gbba")
@@ -28,12 +28,34 @@ offset_right = 164.0
 offset_bottom = 109.0
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Player" unique_id=1730196066]
-position = Vector2(0, 2)
+position = Vector2(-50.25, 18.5)
 shape = SubResource("RectangleShape2D_nya3c")
 
-[node name="Present1" type="Sprite2D" parent="Player" unique_id=300732302]
-position = Vector2(3, -53)
-scale = Vector2(0.37521702, 0.32725698)
+[node name="Santa" type="Sprite2D" parent="Player" unique_id=300732302]
+position = Vector2(-46.531246, -14.500001)
+scale = Vector2(0.20323353, 0.19965279)
 texture = ExtResource("2_bo1nx")
 
 [node name="UI" type="CanvasLayer" parent="." unique_id=1170339414]
+
+[node name="HealthLabel" type="Label" parent="UI" unique_id=921657118]
+offset_right = 179.0
+offset_bottom = 44.0
+
+[node name="GameOver" type="Label" parent="UI" unique_id=362993523]
+visible = false
+offset_left = 85.0
+offset_top = 140.0
+offset_right = 1050.0
+offset_bottom = 508.0
+theme_override_colors/font_color = Color(1, 0, 0, 1)
+theme_override_colors/font_shadow_color = Color(0, 0, 0, 1)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/shadow_offset_x = 8
+theme_override_constants/shadow_offset_y = 8
+theme_override_constants/outline_size = 23
+theme_override_font_sizes/font_size = 100
+text = "GAME OVER
+R to restart"
+horizontal_alignment = 1
+vertical_alignment = 1
