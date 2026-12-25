@@ -4,6 +4,7 @@ extends Node2D
 const HOUSE=preload("res://Scenes/houses.tscn")
 const GIFT=preload("res://Scenes/present.tscn")
 const OBSTACLE_1=preload("res://Scenes/obstacle_1.tscn")
+const SAVE_PATH="user://highscore.save"
 
 @export var world_speed=200.0
 @export var obstacle_interval=3.0
@@ -20,9 +21,12 @@ var invincible=false
 var distance=0.0
 var starting_speed=200.0
 var starting_interval=3.0
+var best_distance=0
 
 func _ready():
+	load_highscore()
 	$UI/HealthLabel.text="HP "+str(health)
+	$UI/Best.text="BEST "+str(best_distance)+" km"
 	$Player.area_entered.connect(_on_player_area_entered)
 func _physics_process(delta):
 	if game_over:
@@ -65,7 +69,13 @@ func lose_hp():
 	$UI/HealthLabel.text="HP "+str(health)
 	if health<=0:
 		game_over=true
-		$UI/GameOver.text="GAME OVER\n"+str(int(distance))+" km\nR to restart"
+		if int(distance)>best_distance:
+			best_distance=int(distance)
+			save_highscore()
+			$UI/Best.text="BEST "+str(best_distance)+" km"
+			$UI/GameOver.text="NEW RECORD!\n"+str(best_distance)+" km\nR to restart"
+		else:
+			$UI/GameOver.text="GAME OVER\n"+str(int(distance))+" km\nR to restart"
 		$UI/GameOver.show()
 		$Player.set_process(false)
 		$House.process_mode=Node.PROCESS_MODE_DISABLED
@@ -106,4 +116,15 @@ func update_difficulty(delta):
 	var difficulty=clampf(distance/2000.0,0,1)
 	world_speed=lerpf(starting_speed,max_speed,difficulty)
 	obstacle_interval=lerpf(starting_interval,min_obstacle_interval,difficulty)
-	
+func save_highscore():
+	$UI/GameOver.add_theme_color_override("font_color",Color.GOLD)
+	var file=FileAccess.open(SAVE_PATH,FileAccess.WRITE)
+	if file:
+		file.store_32(best_distance)
+		file.close()
+func load_highscore():
+	if FileAccess.file_exists(SAVE_PATH):
+		var file=FileAccess.open(SAVE_PATH,FileAccess.READ)
+		if file:
+			best_distance=file.get_32()
+			file.close()
