@@ -4,6 +4,7 @@
 [ext_resource type="Script" uid="uid://dfitg6ke3rgdq" path="res://Scenes/player.gd" id="1_bo1nx"]
 [ext_resource type="Texture2D" uid="uid://dp2jqdhh3ph33" path="res://Assets/santa.png" id="2_bo1nx"]
 [ext_resource type="Script" uid="uid://ddie2pu1s8wjt" path="res://Scenes/sky.gd" id="2_jjvhh"]
+[ext_resource type="Script" uid="uid://bqjmroaji5guu" path="res://Scenes/landscape.gd" id="3_6bp64"]
 [ext_resource type="Script" uid="uid://b46kiwen8b71u" path="res://Scenes/snow.gd" id="5_kry3j"]
 [ext_resource type="Script" uid="uid://cgbuuwidmf7oj" path="res://Scenes/present_hud.gd" id="6_21xkr"]
 
@@ -20,6 +21,9 @@ color = Color(0.0627451, 0.105882354, 0.23921569, 1)
 
 [node name="Sky" type="Node2D" parent="." unique_id=703009784]
 script = ExtResource("2_jjvhh")
+
+[node name="Landscape" type="Node2D" parent="." unique_id=2105635725]
+script = ExtResource("3_6bp64")
 
 [node name="Obstacles" type="Node2D" parent="." unique_id=1686383378]
 
