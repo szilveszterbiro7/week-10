@@ -28,6 +28,7 @@ var best_distance=0
 var last_was_ice=false
 var heart_timer=0.1
 var damage_tween:Tween
+var record_beaten=false
 
 func _ready():
 	$UI/Damage.modulate.a=0
@@ -139,6 +140,10 @@ func _on_player_area_entered(area):
 func update_difficulty(delta):
 	distance+=world_speed*delta/10.0
 	$UI/DistanceLabel.text=str(int(distance))+" km"
+	if int(distance)>best_distance and not record_beaten:
+		record_beaten=true
+		$UI/Best.text="NEW RECORD!"
+		$UI/Best.add_theme_color_override("font_color",Color.GOLD)
 	var difficulty=clampf(distance/2000.0,0,1)
 	world_speed=lerpf(starting_speed,max_speed,difficulty)
 	obstacle_interval=lerpf(starting_interval,min_obstacle_interval,difficulty)
