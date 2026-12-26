@@ -27,8 +27,10 @@ var starting_interval=3.0
 var best_distance=0
 var last_was_ice=false
 var heart_timer=0.1
+var damage_tween:Tween
 
 func _ready():
+	$UI/Damage.modulate.a=0
 	load_highscore()
 	$UI/HealthLabel.text="HP "+str(health)
 	$UI/Best.text="BEST "+str(best_distance)+" km"
@@ -73,6 +75,7 @@ func lose_hp():
 	if game_over:
 		return
 	health-=1
+	damage_flash()
 	$UI/HealthLabel.text="HP "+str(health)
 	if health<=0:
 		game_over=true
@@ -161,3 +164,9 @@ func update_hearts(delta):
 	heart.position=Vector2(get_viewport_rect().size.x+60,randi_range(100,340))
 	$Obstacles.add_child(heart)
 	heart_timer=randf_range(6,9)
+func damage_flash():
+	if damage_tween:
+		damage_tween.kill()
+	$UI/Damage.modulate.a=0.25
+	damage_tween=create_tween()
+	damage_tween.tween_property($UI/Damage,"modulate:a",0,0.35)
