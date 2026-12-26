@@ -5,6 +5,7 @@
 [ext_resource type="Texture2D" uid="uid://dp2jqdhh3ph33" path="res://Assets/santa.png" id="2_bo1nx"]
 [ext_resource type="Script" uid="uid://ddie2pu1s8wjt" path="res://Scenes/sky.gd" id="2_jjvhh"]
 [ext_resource type="Script" uid="uid://bqjmroaji5guu" path="res://Scenes/landscape.gd" id="3_6bp64"]
+[ext_resource type="Script" uid="uid://csmgh4gio3s0h" path="res://Scenes/trail.gd" id="4_344ge"]
 [ext_resource type="Script" uid="uid://b46kiwen8b71u" path="res://Scenes/snow.gd" id="5_kry3j"]
 [ext_resource type="Script" uid="uid://cgbuuwidmf7oj" path="res://Scenes/present_hud.gd" id="6_21xkr"]
 
@@ -31,8 +32,11 @@ script = ExtResource("3_6bp64")
 
 [node name="Present" type="Node2D" parent="." unique_id=1535581024]
 
+[node name="Trail" type="Node2D" parent="." unique_id=1342744356]
+script = ExtResource("4_344ge")
+
 [node name="Player" type="Area2D" parent="." unique_id=1574870577]
-position = Vector2(104, 65)
+position = Vector2(136, 65)
 script = ExtResource("1_bo1nx")
 
 [node name="TextureRect" type="TextureRect" parent="Player" unique_id=1936947640]
