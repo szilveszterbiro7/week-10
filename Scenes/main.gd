@@ -60,6 +60,7 @@ func _physics_process(delta):
 			$Present.add_child(gift)
 			gift.present_missed.connect(lose_hp)
 			gift.global_position=$Player.global_position+Vector2(0,45)
+			$UI/PresentHUD.highlight(color)
 			cooldown=0.5
 			break
 func lose_hp():
