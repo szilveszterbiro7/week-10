@@ -6,6 +6,8 @@ const GIFT=preload("res://Scenes/present.tscn")
 const OBSTACLE_1=preload("res://Scenes/obstacle_1.tscn")
 const SAVE_PATH="user://highscore.save"
 const ICICLE=preload("res://Scenes/icicle.gd")
+const HEART=preload("res://Scenes/heart.gd")
+const MAX_HP=7
 
 @export var world_speed=200.0
 @export var obstacle_interval=3.0
@@ -24,6 +26,7 @@ var starting_speed=200.0
 var starting_interval=3.0
 var best_distance=0
 var last_was_ice=false
+var heart_timer=0.1
 
 func _ready():
 	load_highscore()
@@ -38,6 +41,7 @@ func _physics_process(delta):
 	update_difficulty(delta)
 	var movement=world_speed*delta
 	move_obstacles(delta)
+	update_hearts(delta)
 	next_x-=movement
 	for house in $House.get_children():
 		house.position.x-=movement
@@ -109,6 +113,12 @@ func move_obstacles(delta):
 		if obstacle.position.x<-60:
 			obstacle.queue_free()
 func _on_player_area_entered(area):
+	if area.is_in_group("heart") and not game_over:
+		if health<MAX_HP:
+			health+=1
+			$UI/HealthLabel.text="HP "+str(health)
+		area.queue_free()
+		return
 	if game_over or invincible:
 		return
 	if area.is_in_group("obstacle"):
@@ -141,3 +151,13 @@ func load_highscore():
 		if file:
 			best_distance=file.get_32()
 			file.close()
+func update_hearts(delta):
+	heart_timer-=delta
+	if heart_timer>0:
+		return
+	if obstacle_timer<0.45 or obstacle_timer>obstacle_interval-0.45:
+		return
+	var heart=HEART.new()
+	heart.position=Vector2(get_viewport_rect().size.x+60,randi_range(100,340))
+	$Obstacles.add_child(heart)
+	heart_timer=randf_range(6,9)
