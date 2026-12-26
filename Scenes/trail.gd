@@ -6,7 +6,7 @@ var timer=0
 
 @export var spawn_interval=0.025
 
-var colors=[Color("#FFD700"),Color("#FF4A3"),Color("#FFB25E"),Color.WHITE]
+var colors=[Color("#FFD700"),Color("#FFF4A3"),Color("#FFB25E"),Color.WHITE]
 
 func _process(delta):
 	if get_parent().game_over:
