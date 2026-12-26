@@ -4,6 +4,7 @@
 [ext_resource type="Script" uid="uid://dfitg6ke3rgdq" path="res://Scenes/player.gd" id="1_bo1nx"]
 [ext_resource type="Texture2D" uid="uid://dp2jqdhh3ph33" path="res://Assets/santa.png" id="2_bo1nx"]
 [ext_resource type="Script" uid="uid://ddie2pu1s8wjt" path="res://Scenes/sky.gd" id="2_jjvhh"]
+[ext_resource type="Script" uid="uid://b46kiwen8b71u" path="res://Scenes/snow.gd" id="5_kry3j"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_nya3c"]
 size = Vector2(100.5, 47)
@@ -14,7 +15,7 @@ script = ExtResource("1_8gbba")
 [node name="ColorRect" type="ColorRect" parent="." unique_id=1892370266]
 offset_right = 1157.0
 offset_bottom = 651.0
-color = Color(0.022018706, 4.813075e-08, 0.23190838, 1)
+color = Color(0.0627451, 0.105882354, 0.23921569, 1)
 
 [node name="Sky" type="Node2D" parent="." unique_id=703009784]
 script = ExtResource("2_jjvhh")
@@ -43,6 +44,7 @@ scale = Vector2(0.20323353, 0.19965279)
 texture = ExtResource("2_bo1nx")
 
 [node name="Snow" type="Node2D" parent="." unique_id=1189246665]
+script = ExtResource("5_kry3j")
 
 [node name="UI" type="CanvasLayer" parent="." unique_id=1170339414]
 

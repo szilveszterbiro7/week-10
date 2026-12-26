@@ -9,7 +9,7 @@ var time=0
 func _ready():
 	var screen=get_viewport_rect().size
 	for i in range(star_count):
-		stars.append({"pos":Vector2(randf_range(0,screen.x),randf_range(0,screen.y)),"size":randf_range(0.5,2),"speeed":randf_range(1.0,3.0),"offset":randf_range(0,TAU)})
+		stars.append({"pos":Vector2(randf_range(0,screen.x),randf_range(0,screen.y)),"size":randf_range(0.5,2),"speed":randf_range(1.0,3.0),"offset":randf_range(0,TAU)})
 func _process(delta):
 	time+=delta
 	queue_redraw()
