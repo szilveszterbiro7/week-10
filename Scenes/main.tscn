@@ -5,6 +5,7 @@
 [ext_resource type="Texture2D" uid="uid://dp2jqdhh3ph33" path="res://Assets/santa.png" id="2_bo1nx"]
 [ext_resource type="Script" uid="uid://ddie2pu1s8wjt" path="res://Scenes/sky.gd" id="2_jjvhh"]
 [ext_resource type="Script" uid="uid://b46kiwen8b71u" path="res://Scenes/snow.gd" id="5_kry3j"]
+[ext_resource type="Script" uid="uid://cgbuuwidmf7oj" path="res://Scenes/present_hud.gd" id="6_21xkr"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_nya3c"]
 size = Vector2(100.5, 47)
@@ -93,3 +94,13 @@ theme_override_colors/font_color = Color(0.9183916, 0.68799514, 3.85046e-07, 1)
 theme_override_colors/font_outline_color = Color(0.22340205, 0.2234019, 1.2032687e-07, 1)
 theme_override_constants/outline_size = 10
 theme_override_font_sizes/font_size = 28
+
+[node name="PresentHUD" type="HBoxContainer" parent="UI" unique_id=577687918]
+custom_minimum_size = Vector2(246, 64)
+offset_left = 453.0
+offset_top = 570.0
+offset_right = 493.0
+offset_bottom = 610.0
+theme_override_constants/separation = 12
+alignment = 1
+script = ExtResource("6_21xkr")
