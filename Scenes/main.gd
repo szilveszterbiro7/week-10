@@ -5,6 +5,7 @@ const HOUSE=preload("res://Scenes/houses.tscn")
 const GIFT=preload("res://Scenes/present.tscn")
 const OBSTACLE_1=preload("res://Scenes/obstacle_1.tscn")
 const SAVE_PATH="user://highscore.save"
+const ICICLE=preload("res://Scenes/icicle.gd")
 
 @export var world_speed=200.0
 @export var obstacle_interval=3.0
@@ -22,6 +23,7 @@ var distance=0.0
 var starting_speed=200.0
 var starting_interval=3.0
 var best_distance=0
+var last_was_ice=false
 
 func _ready():
 	load_highscore()
@@ -83,10 +85,20 @@ func lose_hp():
 		$Present.process_mode=Node.PROCESS_MODE_DISABLED
 		$Obstacles.process_mode=Node.PROCESS_MODE_DISABLED
 func spawn_obstacle():
-	var obstacle=OBSTACLE_1.instantiate()
-	var height=randi_range(60,370)
-	obstacle.position=Vector2(get_viewport_rect().size.x+60,height)
-	$Obstacles.add_child(obstacle)
+	var screen=get_viewport_rect().size
+	var x=screen.x+60
+	if distance>=500 and not last_was_ice and randf()<0.2:
+		var ice=ICICLE.new()
+		var middle=($Player.min_height+$Player.max_height)/2
+		ice.setup(randf()<0.5,middle,screen.y)
+		ice.position=Vector2(x,0)
+		$Obstacles.add_child(ice)
+		last_was_ice=true
+	else:
+		var obstacle=OBSTACLE_1.instantiate()
+		obstacle.position=Vector2(x,randi_range(60,370))
+		$Obstacles.add_child(obstacle)
+		last_was_ice=false
 func move_obstacles(delta):
 	obstacle_timer-=delta
 	if obstacle_timer<=0:

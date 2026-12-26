@@ -21,11 +21,11 @@ color = Color(0.0627451, 0.105882354, 0.23921569, 1)
 [node name="Sky" type="Node2D" parent="." unique_id=703009784]
 script = ExtResource("2_jjvhh")
 
+[node name="Obstacles" type="Node2D" parent="." unique_id=1686383378]
+
 [node name="House" type="Node2D" parent="." unique_id=610380553]
 
 [node name="Present" type="Node2D" parent="." unique_id=1535581024]
-
-[node name="Obstacles" type="Node2D" parent="." unique_id=1686383378]
 
 [node name="Player" type="Area2D" parent="." unique_id=1574870577]
 position = Vector2(104, 65)
