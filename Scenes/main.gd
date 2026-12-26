@@ -29,6 +29,7 @@ var last_was_ice=false
 var heart_timer=0.1
 var damage_tween:Tween
 var record_beaten=false
+var hp_tween:Tween
 
 func _ready():
 	$UI/Damage.modulate.a=0
@@ -76,6 +77,7 @@ func lose_hp():
 	if game_over:
 		return
 	health-=1
+	update_hp_warning()
 	damage_flash()
 	$UI/HealthLabel.text="HP "+str(health)
 	if health<=0:
@@ -120,6 +122,7 @@ func _on_player_area_entered(area):
 	if area.is_in_group("heart") and not game_over:
 		if health<MAX_HP:
 			health+=1
+			update_hp_warning()
 			$UI/HealthLabel.text="HP "+str(health)
 		area.queue_free()
 		return
@@ -175,3 +178,17 @@ func damage_flash():
 	$UI/Damage.modulate.a=0.25
 	damage_tween=create_tween()
 	damage_tween.tween_property($UI/Damage,"modulate:a",0,0.35)
+func update_hp_warning():
+	var label=$UI/HealthLabel
+	if hp_tween:
+		hp_tween.kill()
+	label.modulate.a=1
+	if health==1:
+		label.add_theme_color_override("font_color",Color.RED)
+		hp_tween=create_tween()
+		hp_tween.set_loops()
+		hp_tween.tween_property(label,"modulate:a",0.3,0.3)
+		hp_tween.tween_property(label,"modulate:a",1.0,0.3)
+	else:
+		label.remove_theme_color_override("font_color")
+ 
