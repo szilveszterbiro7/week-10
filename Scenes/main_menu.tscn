@@ -1,0 +1,110 @@
+[gd_scene format=3 uid="uid://d1wlbwato728u"]
+
+[ext_resource type="Script" uid="uid://ddie2pu1s8wjt" path="res://Scenes/sky.gd" id="1_1ehe0"]
+[ext_resource type="Script" uid="uid://yp6ugat0s63u" path="res://Scenes/main_menu.gd" id="1_n45e2"]
+[ext_resource type="Script" uid="uid://bqjmroaji5guu" path="res://Scenes/landscape.gd" id="2_ce3w2"]
+[ext_resource type="Script" uid="uid://b46kiwen8b71u" path="res://Scenes/snow.gd" id="3_n45e2"]
+[ext_resource type="Texture2D" uid="uid://dp2jqdhh3ph33" path="res://Assets/santa.png" id="4_ce3w2"]
+
+[node name="MainMenu" type="Node2D" unique_id=34008941]
+script = ExtResource("1_n45e2")
+
+[node name="ColorRect" type="ColorRect" parent="." unique_id=2008104143]
+offset_right = 1157.0
+offset_bottom = 651.0
+color = Color(0.0627451, 0.105882354, 0.23921569, 1)
+
+[node name="Sky" type="Node2D" parent="." unique_id=322579178]
+script = ExtResource("1_1ehe0")
+
+[node name="Landscape" type="Node2D" parent="." unique_id=925525518]
+script = ExtResource("2_ce3w2")
+
+[node name="Snow" type="Node2D" parent="." unique_id=277632234]
+script = ExtResource("3_n45e2")
+
+[node name="UI" type="CanvasLayer" parent="." unique_id=1608609077]
+
+[node name="Title" type="Label" parent="UI" unique_id=341658911]
+offset_left = 76.0
+offset_top = 65.0
+offset_right = 1076.0
+offset_bottom = 165.0
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_colors/font_outline_color = Color(0.03529412, 0.07450981, 0.18039216, 1)
+theme_override_constants/outline_size = 14
+theme_override_font_sizes/font_size = 85
+text = "SLEIGH MISSION"
+horizontal_alignment = 1
+
+[node name="Best" type="Label" parent="UI" unique_id=1102336560]
+offset_left = 376.0
+offset_top = 180.0
+offset_right = 776.0
+offset_bottom = 220.0
+theme_override_colors/font_color = Color(0.81476486, 0.6757442, 0, 1)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 6
+theme_override_font_sizes/font_size = 28
+horizontal_alignment = 1
+
+[node name="Buttons" type="VBoxContainer" parent="UI" unique_id=2113597748]
+offset_left = 426.0
+offset_top = 250.0
+offset_right = 726.0
+offset_bottom = 490.0
+theme_override_constants/separation = 15
+
+[node name="Play" type="Button" parent="UI/Buttons" unique_id=424785810]
+custom_minimum_size = Vector2(300, 60)
+layout_mode = 2
+theme_override_font_sizes/font_size = 30
+text = "PLAY"
+
+[node name="Controls" type="Button" parent="UI/Buttons" unique_id=1725338305]
+custom_minimum_size = Vector2(300, 60)
+layout_mode = 2
+theme_override_font_sizes/font_size = 30
+text = "CONTROLS"
+
+[node name="Exit" type="Button" parent="UI/Buttons" unique_id=1088881684]
+custom_minimum_size = Vector2(300, 60)
+layout_mode = 2
+theme_override_font_sizes/font_size = 30
+text = "EXIT"
+
+[node name="ControlsPanel" type="AcceptDialog" parent="." unique_id=170854483]
+title = "Controls"
+dialog_text = "HOW TO PLAY
+
+W / Up Arrow - Fly upwards
+S / Down Arrow - Fly downwards
+
+1 - Drop red present
+2 - Drop blue present
+3 - Drop green present
+
+R - Restart after Game Over
+
+Deliver the correct presents into chimneys.
+Avoid snowballs and giant icicles.
+Collect hearts to restore health (max 7 HP).
+
+Travel as far as possible!"
+
+[node name="Label" type="Label" parent="." unique_id=877666230]
+custom_minimum_size = Vector2(400, 35)
+offset_left = 426.0
+offset_top = 617.0
+offset_right = 826.0
+offset_bottom = 652.0
+theme_override_colors/font_color = Color(0.04828018, 0.4569118, 0.9999997, 1)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 5
+theme_override_font_sizes/font_size = 18
+text = "Made by SpagettiMaff for Terra."
+
+[node name="Santa" type="Sprite2D" parent="." unique_id=2094689757]
+position = Vector2(108.99999, 74)
+scale = Vector2(0.35546878, 0.31423613)
+texture = ExtResource("4_ce3w2")
