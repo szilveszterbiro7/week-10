@@ -96,6 +96,7 @@ func lose_hp():
 		else:
 			$UI/GameOver.text="GAME OVER\n"+str(int(distance))+" km\nR to restart"
 		$UI/GameOver.show()
+		$UI/PauseButton.hide()
 		$Player.set_process(false)
 		$House.process_mode=Node.PROCESS_MODE_DISABLED
 		$Present.process_mode=Node.PROCESS_MODE_DISABLED
