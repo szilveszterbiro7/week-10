@@ -157,6 +157,7 @@ func _on_player_area_entered(area):
 	if area.is_in_group("obstacle"):
 		area.queue_free()
 		invincible=true
+		shake()
 		lose_hp()
 		if game_over:
 			return
@@ -269,3 +270,9 @@ func start_countdown():
 		tween.tween_property(label,"modulate:a",0,0.25)
 		await tween.finished
 	label.hide()
+func shake():
+	var tween=create_tween()
+	for i in range(6):
+		var shake=Vector2(randf_range(-6,6),randf_range(-6,6))
+		tween.tween_property(self,"position",shake,0.025)
+	tween.tween_property(self,"position",Vector2.ZERO,0.05)
