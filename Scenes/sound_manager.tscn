@@ -1,0 +1,46 @@
+[gd_scene format=3 uid="uid://bqpyqm4n20hlb"]
+
+[ext_resource type="Script" uid="uid://dochupvxd3vg5" path="res://Scenes/sound_manager.gd" id="1_ptd6l"]
+[ext_resource type="AudioStream" uid="uid://df5xjum5q6t53" path="res://Assets/Sounds/click.mp3" id="2_lw6xy"]
+[ext_resource type="AudioStream" uid="uid://dqf0gkfkudmsc" path="res://Assets/Sounds/drop.mp3" id="3_rqs6t"]
+[ext_resource type="AudioStream" uid="uid://dwykku41qcryf" path="res://Assets/Sounds/delivery.mp3" id="4_h0di3"]
+[ext_resource type="AudioStream" uid="uid://yu141gunm65e" path="res://Assets/Sounds/damage.mp3" id="5_n5cwv"]
+[ext_resource type="AudioStream" uid="uid://dbawlmr3td18x" path="res://Assets/Sounds/heart.mp3" id="6_w8ulo"]
+[ext_resource type="AudioStream" uid="uid://dr0pvy775or7t" path="res://Assets/Sounds/star.mp3" id="7_sojss"]
+[ext_resource type="AudioStream" uid="uid://dxqf3qfj1cq0w" path="res://Assets/Sounds/record.mp3" id="8_kquec"]
+[ext_resource type="AudioStream" uid="uid://8ct1l4erudls" path="res://Assets/Sounds/game_over.mp3" id="9_lb7tw"]
+
+[node name="SoundManager" type="Node" unique_id=567175227]
+script = ExtResource("1_ptd6l")
+
+[node name="Click" type="AudioStreamPlayer" parent="." unique_id=457130761]
+stream = ExtResource("2_lw6xy")
+volume_db = -5.0
+
+[node name="Drop" type="AudioStreamPlayer" parent="." unique_id=1083209107]
+stream = ExtResource("3_rqs6t")
+volume_db = -5.0
+
+[node name="Delivery" type="AudioStreamPlayer" parent="." unique_id=907281837]
+stream = ExtResource("4_h0di3")
+volume_db = -6.0
+
+[node name="Damage" type="AudioStreamPlayer" parent="." unique_id=600168106]
+stream = ExtResource("5_n5cwv")
+volume_db = -8.0
+
+[node name="Heart" type="AudioStreamPlayer" parent="." unique_id=59409934]
+stream = ExtResource("6_w8ulo")
+volume_db = -6.0
+
+[node name="Star" type="AudioStreamPlayer" parent="." unique_id=77398758]
+stream = ExtResource("7_sojss")
+volume_db = -5.0
+
+[node name="Record" type="AudioStreamPlayer" parent="." unique_id=695857488]
+stream = ExtResource("8_kquec")
+volume_db = -4.0
+
+[node name="GameOver" type="AudioStreamPlayer" parent="." unique_id=1161296511]
+stream = ExtResource("9_lb7tw")
+volume_db = -5.0

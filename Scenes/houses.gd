@@ -34,6 +34,7 @@ func _on_chimney_area_entered(area):
 			failed.emit()
 		else:
 			delivery_particles()
+			SoundManager.delivery()
 		area.queue_free()
 func missed_delivery():
 	if delivered:

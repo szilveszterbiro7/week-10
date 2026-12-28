@@ -1,0 +1,11 @@
+[gd_scene format=3 uid="uid://cj23gnn6n76px"]
+
+[ext_resource type="Script" uid="uid://cbs5510v2ydnh" path="res://Scenes/music_manager.gd" id="1_760hw"]
+[ext_resource type="AudioStream" uid="uid://80epak64a6r7" path="res://Assets/Sounds/background_music.mp3" id="1_hsxb6"]
+
+[node name="MusicManager" type="AudioStreamPlayer" unique_id=1698656750]
+process_mode = 3
+stream = ExtResource("1_hsxb6")
+volume_db = -12.0
+autoplay = true
+script = ExtResource("1_760hw")

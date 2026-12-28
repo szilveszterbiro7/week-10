@@ -77,6 +77,7 @@ func _physics_process(delta):
 			gift.present_missed.connect(lose_hp)
 			gift.global_position=$Player.global_position+Vector2(0,45)
 			$UI/PresentHUD.highlight(color)
+			SoundManager.drop()
 			cooldown=0.5
 			break
 func lose_hp():
@@ -85,9 +86,12 @@ func lose_hp():
 	health-=1
 	update_hp_warning()
 	damage_flash()
+	if health>0:
+		SoundManager.damage()
 	$UI/HealthLabel.text="HP "+str(health)
 	if health<=0:
 		game_over=true
+		SoundManager.game_over()
 		if int(distance)>best_distance:
 			best_distance=int(distance)
 			save_highscore()
@@ -130,6 +134,7 @@ func _on_player_area_entered(area):
 		return
 	if area.is_in_group("star"):
 		star_time=star_duration
+		SoundManager.star()
 		$Player/Santa.modulate=Color.GOLD
 		area.queue_free()
 		return
@@ -139,6 +144,7 @@ func _on_player_area_entered(area):
 	if area.is_in_group("heart") and not game_over:
 		if health<MAX_HP:
 			health+=1
+			SoundManager.heart()
 			update_hp_warning()
 			$UI/HealthLabel.text="HP "+str(health)
 		area.queue_free()
@@ -162,6 +168,7 @@ func update_difficulty(delta):
 	$UI/DistanceLabel.text=str(int(distance))+" km"
 	if int(distance)>best_distance and not record_beaten:
 		record_beaten=true
+		SoundManager.record()
 		$UI/Best.text="NEW RECORD!"
 		$UI/Best.add_theme_color_override("font_color",Color.GOLD)
 	var difficulty=clampf(distance/2000.0,0,1)
