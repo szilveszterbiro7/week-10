@@ -1,7 +1,7 @@
 extends Node2D
 
 
-@export var star_count=150
+@export var star_count=70
 
 var stars=[]
 var time=0

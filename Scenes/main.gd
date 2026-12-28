@@ -276,3 +276,4 @@ func shake():
 		var shake=Vector2(randf_range(-6,6),randf_range(-6,6))
 		tween.tween_property(self,"position",shake,0.025)
 	tween.tween_property(self,"position",Vector2.ZERO,0.05)
+	

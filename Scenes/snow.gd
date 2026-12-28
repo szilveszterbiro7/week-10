@@ -1,7 +1,7 @@
 extends Node2D
 
 
-@export var snow_count=180
+@export var snow_count=80
 @export var min_speed=40.0
 @export var max_speed=120.0
 
