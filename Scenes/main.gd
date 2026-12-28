@@ -91,6 +91,7 @@ func lose_hp():
 	$UI/HealthLabel.text="HP "+str(health)
 	if health<=0:
 		game_over=true
+		game_over_overlay()
 		SoundManager.game_over()
 		if int(distance)>best_distance:
 			best_distance=int(distance)
@@ -237,3 +238,9 @@ func update_star_power(delta):
 			$Player/Santa.modulate=Color.GOLD
 		else:
 			$Player/Santa.modulate=Color.WHITE
+func game_over_overlay():
+	if damage_tween:
+		damage_tween.kill()
+	$UI/Damage.color=Color.DARK_RED
+	damage_tween=create_tween()
+	damage_tween.tween_property($UI/Damage,"modulate:a",0.65,0.8)
