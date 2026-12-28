@@ -34,6 +34,7 @@ var record_beaten=false
 var hp_tween:Tween
 var star_timer=10
 var star_time=0
+var counting_down=true
 
 func _ready():
 	$UI/Damage.modulate.a=0
@@ -41,6 +42,7 @@ func _ready():
 	$UI/HealthLabel.text="HP "+str(health)
 	$UI/Best.text="BEST "+str(best_distance)+" km"
 	$Player.area_entered.connect(_on_player_area_entered)
+	start_countdown()
 func _physics_process(delta):
 	if game_over:
 		if Input.is_action_just_pressed("restart"):
@@ -244,3 +246,26 @@ func game_over_overlay():
 	$UI/Damage.color=Color.DARK_RED
 	damage_tween=create_tween()
 	damage_tween.tween_property($UI/Damage,"modulate:a",0.65,0.8)
+func start_countdown():
+	var label=$UI/Countdown
+	counting_down=true
+	get_tree().paused=true
+	$UI/PauseButton.hide()
+	label.show()
+	label.pivot_offset=label.size/2
+	for number in ["3","2","1","GO!"]:
+		label.text=number
+		label.scale=Vector2(1.6,1.6)
+		label.modulate.a=1
+		if number=="GO!":
+			label.add_theme_color_override("font_color",Color.GREEN)
+			counting_down=false
+			get_tree().paused=false
+			$UI/PauseButton.show()
+		var tween=create_tween()
+		tween.set_pause_mode(Tween.TWEEN_PAUSE_PROCESS)
+		tween.tween_property(label,"scale",Vector2.ONE,0.25).set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)
+		tween.tween_interval(0.5)
+		tween.tween_property(label,"modulate:a",0,0.25)
+		await tween.finished
+	label.hide()

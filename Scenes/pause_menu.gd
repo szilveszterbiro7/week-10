@@ -8,7 +8,7 @@ func _ready():
 	$Buttons/Menu.pressed.connect(menu)
 	$"../UI/PauseButton".pressed.connect(pause)
 func _input(event):
-	if get_parent().game_over:
+	if get_parent().game_over or get_parent().counting_down:
 		return
 	if event.is_action_pressed("pause"):
 		if get_tree().paused:
@@ -17,7 +17,7 @@ func _input(event):
 			pause()
 		get_viewport().set_input_as_handled()
 func pause():
-	if get_parent().game_over:
+	if get_parent().game_over or get_parent().counting_down:
 		return
 	get_tree().paused=true
 	show()
